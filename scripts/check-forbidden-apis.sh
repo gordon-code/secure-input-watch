@@ -13,6 +13,16 @@ fi
 
 cd "$ROOT"
 
+symlinks="$(find Sources -type l 2>&1)" || {
+  echo "check-forbidden-apis: find error scanning Sources: $symlinks" >&2
+  exit 2
+}
+if [ -n "$symlinks" ]; then
+  echo "check-forbidden-apis: symlinks are forbidden under Sources/:" >&2
+  echo "$symlinks" >&2
+  exit 2
+fi
+
 found=0
 
 join_ere() {
