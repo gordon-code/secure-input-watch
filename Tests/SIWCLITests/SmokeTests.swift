@@ -1,5 +1,5 @@
-import Testing
 import SIWCLI
+import Testing
 
 @Suite struct SIWCLISmokeTests {
     @Test func smoke() {

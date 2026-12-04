@@ -1,5 +1,5 @@
-import Testing
 import SIWCore
+import Testing
 
 @Suite struct SIWCoreSmokeTests {
     @Test func smoke() {

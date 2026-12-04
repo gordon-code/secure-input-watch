@@ -6,38 +6,36 @@ if [ ! -d "$ROOT/Sources" ]; then
   echo "check-forbidden-apis: missing $ROOT/Sources directory" >&2
   exit 2
 fi
+if [ ! -d "$ROOT/Sources/SIWCLI" ]; then
+  echo "check-forbidden-apis: missing $ROOT/Sources/SIWCLI directory" >&2
+  exit 2
+fi
 
 cd "$ROOT"
 
 found=0
 
-scan_literal() {
-  local dir="$1"
-  local sym="$2"
-  local out rc=0
-  out="$(grep -rnF -- "$sym" "$dir" 2>&1)" || rc=$?
-  if [ "$rc" -ge 2 ]; then
-    echo "check-forbidden-apis: grep error scanning $dir for $sym: $out" >&2
-    exit 2
-  fi
-  if [ "$rc" -eq 0 ]; then
-    found=1
-    while IFS= read -r line; do
-      [ -n "$line" ] || continue
-      local file_part="${line%%:*}"
-      local rest="${line#*:}"
-      local line_part="${rest%%:*}"
-      echo "${file_part}:${line_part}: forbidden API ${sym}"
-    done <<< "$out"
-  fi
+join_ere() {
+  local IFS='|'
+  printf '%s' "$*"
 }
 
-scan_word() {
+fast_check_dir() {
   local dir="$1"
-  local sym="$2"
-  local pat="(^|[^[:alnum:]_])${sym}([^[:alnum:]_]|$)"
+  local ere="$2"
   local out rc=0
-  out="$(grep -rnE -- "$pat" "$dir" 2>&1)" || rc=$?
+  out="$(grep -rnE -- "$ere" "$dir" 2>&1)" || rc=$?
+  if [ "$rc" -ge 2 ]; then
+    echo "check-forbidden-apis: grep error scanning $dir: $out" >&2
+    exit 2
+  fi
+  return "$rc"
+}
+
+scan_grep() {
+  local dir="$1" sym="$2" flag="$3" pat="$4"
+  local out rc=0
+  out="$(grep -rn"$flag" -- "$pat" "$dir" 2>&1)" || rc=$?
   if [ "$rc" -ge 2 ]; then
     echo "check-forbidden-apis: grep error scanning $dir for $sym: $out" >&2
     exit 2
@@ -111,22 +109,24 @@ FORBIDDEN_CLI_LITERAL=(
   SessionSignals
 )
 
-for sym in "${FORBIDDEN_SOURCES_LITERAL[@]}"; do
-  scan_literal "Sources" "$sym"
-done
+sources_lit_ere="$(join_ere "${FORBIDDEN_SOURCES_LITERAL[@]}")"
+sources_word_ere="(^|[^[:alnum:]_])($(join_ere "${FORBIDDEN_SOURCES_WORD[@]}"))([^[:alnum:]_]|$)"
+sources_ere="${sources_lit_ere}|${sources_word_ere}"
+if fast_check_dir "Sources" "$sources_ere"; then
+  for sym in "${FORBIDDEN_SOURCES_LITERAL[@]}"; do
+    scan_grep "Sources" "$sym" F "$sym"
+  done
 
-for sym in "${FORBIDDEN_SOURCES_WORD[@]}"; do
-  scan_word "Sources" "$sym"
-done
-
-if [ -d "$ROOT/Sources/SIWCLI" ]; then
-  for sym in "${FORBIDDEN_CLI_LITERAL[@]}"; do
-    scan_literal "Sources/SIWCLI" "$sym"
+  for sym in "${FORBIDDEN_SOURCES_WORD[@]}"; do
+    scan_grep "Sources" "$sym" E "(^|[^[:alnum:]_])${sym}([^[:alnum:]_]|$)"
   done
 fi
 
-if [ "$found" -ne 0 ]; then
-  exit 1
+cli_ere="$(join_ere "${FORBIDDEN_CLI_LITERAL[@]}")"
+if fast_check_dir "Sources/SIWCLI" "$cli_ere"; then
+  for sym in "${FORBIDDEN_CLI_LITERAL[@]}"; do
+    scan_grep "Sources/SIWCLI" "$sym" F "$sym"
+  done
 fi
 
-exit 0
+exit "$found"

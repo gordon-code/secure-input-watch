@@ -9,14 +9,22 @@ import 'lib/just/base.just'
 build:
 	#!/usr/bin/env bash
 	set -euo pipefail
-	source scripts/swift-env.sh || { echo "Swift recipes run on macOS only; skipping"; exit 0; }
+	if [ "$(uname -s)" != Darwin ]; then
+		echo "Swift recipes run on macOS only; skipping"
+		exit 0
+	fi
+	source scripts/swift-env.sh
 	swift build -c release --product secure-input-watch
 
 # Run unit tests
 test:
 	#!/usr/bin/env bash
 	set -euo pipefail
-	source scripts/swift-env.sh || { echo "Swift recipes run on macOS only; skipping"; exit 0; }
+	if [ "$(uname -s)" != Darwin ]; then
+		echo "Swift recipes run on macOS only; skipping"
+		exit 0
+	fi
+	source scripts/swift-env.sh
 	swift test --skip IntegrationTests
 
 # Run integration tests
@@ -34,5 +42,9 @@ fmt:
 	#!/usr/bin/env bash
 	set -euo pipefail
 	nix fmt -- .
-	source scripts/swift-env.sh || { echo "Swift recipes run on macOS only; skipping"; exit 0; }
+	if [ "$(uname -s)" != Darwin ]; then
+		echo "Swift recipes run on macOS only; skipping"
+		exit 0
+	fi
+	source scripts/swift-env.sh
 	xcrun swift-format format --in-place --recursive Sources Tests Package.swift

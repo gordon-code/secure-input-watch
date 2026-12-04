@@ -41,7 +41,7 @@ priority = 0
 [[repos.hooks]]
 id = "check-xml"
 types = ["text"]
-files = '\\.(xml|iml)$'
+files = '\.(xml|iml)$'
 priority = 0
 
 [[repos.hooks]]
@@ -112,7 +112,7 @@ name = "Block .yml files (use .yaml instead)"
 entry = "Rename *.yml files to end with *.yaml"
 language = "fail"
 types = ["text"]
-files = '\\.yml$'
+files = '\.yml$'
 priority = 0
 
 
@@ -169,8 +169,8 @@ name = "Lint Swift formatting (macOS only)"
 entry = "scripts/swift-format-lint.sh"
 language = "system"
 pass_filenames = false
-files = '\.swift$'
-priority = 0
+files = '(\.swift$|^\.swift-format$|^scripts/(swift-format-lint|swift-env)\.sh$)'
+priority = 10
 
 [[repos.hooks]]
 id = "forbidden-apis"
@@ -178,8 +178,8 @@ name = "Block keylogger-like and Secure Input APIs"
 entry = "scripts/check-forbidden-apis.sh"
 language = "system"
 pass_filenames = false
-files = '^Sources/'
-priority = 0
+files = '(^Sources/|^scripts/check-forbidden-apis\.sh$)'
+priority = 10
 
 [[repos.hooks]]
 id = "no-signing-material"
@@ -187,4 +187,4 @@ name = "Block signing keys and certificates"
 entry = "Signing keys/certificates must never be committed"
 language = "fail"
 files = '(?i)\.(p12|pfx|cer|crt|key|pem|der|keychain|keychain-db)$'
-priority = 0
+priority = 10

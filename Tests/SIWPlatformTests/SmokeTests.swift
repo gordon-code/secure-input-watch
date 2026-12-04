@@ -1,5 +1,5 @@
-import Testing
 import SIWPlatform
+import Testing
 
 @Suite struct SIWPlatformSmokeTests {
     @Test func smoke() {
