@@ -19,3 +19,15 @@ __pycache__/
 !.idea/secure-input-watch.iml
 
 # ~~~ Add project-specific content below this line ~~~
+.build/
+build/
+*.p12
+*.pfx
+*.cer
+*.crt
+*.key
+*.pem
+*.der
+*.keychain
+*.keychain-db
+tools/repro/profile-*/

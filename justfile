@@ -4,3 +4,35 @@ set allow-duplicate-recipes
 import 'lib/just/base.just'
 
 # ~~~ Add project-specific recipes below this line ~~~
+
+# Build release binary
+build:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	source scripts/swift-env.sh || { echo "Swift recipes run on macOS only; skipping"; exit 0; }
+	swift build -c release --product secure-input-watch
+
+# Run unit tests
+test:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	source scripts/swift-env.sh || { echo "Swift recipes run on macOS only; skipping"; exit 0; }
+	swift test --skip IntegrationTests
+
+# Run integration tests
+test-integration:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	echo "No integration tests yet"
+
+# Remove build artifacts
+clean:
+	rm -rf .build build
+
+# Format code
+fmt:
+	#!/usr/bin/env bash
+	set -euo pipefail
+	nix fmt -- .
+	source scripts/swift-env.sh || { echo "Swift recipes run on macOS only; skipping"; exit 0; }
+	xcrun swift-format format --in-place --recursive Sources Tests Package.swift
