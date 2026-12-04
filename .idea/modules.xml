@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Managed by copier — changes may be overwritten by `copier update` -->
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/secure-input-watch.iml" filepath="$PROJECT_DIR$/.idea/secure-input-watch.iml" />
+    </modules>
+  </component>
+</project>

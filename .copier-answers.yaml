@@ -1,0 +1,11 @@
+# DO NOT EDIT: Changes here will be overwritten by Copier
+# Run `copier update` instead
+_commit: v0.1.0-27-g00e68ee
+_src_path: git@github.com:gordon-code/project-template.git
+created_on: '2026-12-04'
+hosting_org: gordon-code
+hosting_platform: github
+project_description: Detects a stuck macOS Secure Input lock and tells you which window
+    caused it
+project_name: secure-input-watch
+repo_url: git@github.com:gordon-code/secure-input-watch.git
