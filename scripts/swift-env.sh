@@ -1,5 +1,11 @@
 # Sourced bash helper to isolate Apple Xcode toolchain from Nix darwin stdenv.
-[ "$(uname -s)" = Darwin ] || { echo "swift-env: not macOS, skipping" >&2; return 1; }
+_siw_uname="$(uname -s 2>/dev/null || /usr/bin/uname -s 2>/dev/null || true)"
+if [ "$_siw_uname" != Darwin ]; then
+  unset _siw_uname
+  echo "swift-env: not macOS, skipping" >&2
+  return 1
+fi
+unset _siw_uname
 
 _siw_incoming_dev_dir="${DEVELOPER_DIR:-}"
 
@@ -23,4 +29,4 @@ fi
 export DEVELOPER_DIR="$_siw_dev_dir"
 unset _siw_dev_dir
 
-export PATH="/usr/bin:${PATH:-}"
+export PATH="/usr/bin${PATH:+:$PATH}"

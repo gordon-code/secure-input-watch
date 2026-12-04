@@ -24,7 +24,7 @@ fast_check_dir() {
   local dir="$1"
   local ere="$2"
   local out rc=0
-  out="$(grep -rnE -- "$ere" "$dir" 2>&1)" || rc=$?
+  out="$(grep -RnE -- "$ere" "$dir" 2>&1)" || rc=$?
   if [ "$rc" -ge 2 ]; then
     echo "check-forbidden-apis: grep error scanning $dir: $out" >&2
     exit 2
@@ -35,7 +35,7 @@ fast_check_dir() {
 scan_grep() {
   local dir="$1" sym="$2" flag="$3" pat="$4"
   local out rc=0
-  out="$(grep -rn"$flag" -- "$pat" "$dir" 2>&1)" || rc=$?
+  out="$(grep -Rn"$flag" -- "$pat" "$dir" 2>&1)" || rc=$?
   if [ "$rc" -ge 2 ]; then
     echo "check-forbidden-apis: grep error scanning $dir for $sym: $out" >&2
     exit 2

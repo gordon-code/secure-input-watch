@@ -26,9 +26,9 @@ jobs:
           xcrun swift --version
           sw_vers
       - name: Build
-        run: swift build
+        run: swift build --explicit-target-dependency-import-check error
       - name: Unit tests
-        run: swift test --skip IntegrationTests
+        run: swift test --explicit-target-dependency-import-check error --skip IntegrationTests
       - name: Format
         run: scripts/swift-format-lint.sh
       - name: Forbidden APIs

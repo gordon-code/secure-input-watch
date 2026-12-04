@@ -14,7 +14,7 @@ build:
 		exit 0
 	fi
 	source scripts/swift-env.sh
-	swift build -c release --product secure-input-watch
+	swift build -c release --explicit-target-dependency-import-check error --product secure-input-watch
 
 # Run unit tests
 test:
@@ -25,7 +25,7 @@ test:
 		exit 0
 	fi
 	source scripts/swift-env.sh
-	swift test --skip IntegrationTests
+	swift test --explicit-target-dependency-import-check error --skip IntegrationTests
 
 # Run integration tests
 test-integration:
