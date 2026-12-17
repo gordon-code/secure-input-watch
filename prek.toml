@@ -182,6 +182,15 @@ files = '(^Sources/|^scripts/check-forbidden-apis\.sh$)'
 priority = 10
 
 [[repos.hooks]]
+id = "forbidden-apis-tests"
+name = "Test forbidden APIs policy gate"
+entry = "scripts/test-check-forbidden-apis.sh"
+language = "system"
+pass_filenames = false
+files = '^scripts/(check-forbidden-apis|test-check-forbidden-apis)\.sh$'
+priority = 10
+
+[[repos.hooks]]
 id = "no-signing-material"
 name = "Block signing keys and certificates"
 entry = "Signing keys/certificates must never be committed"

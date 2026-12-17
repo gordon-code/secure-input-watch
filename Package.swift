@@ -41,7 +41,7 @@ let package = Package(
         ),
         .testTarget(
             name: "SIWCLITests",
-            dependencies: ["SIWCLI", "SIWCore", "SIWStore"]
+            dependencies: ["SIWCLI", "SIWCore", "SIWStore", "secure-input-watch"]
         ),
     ],
     swiftLanguageModes: [.v6]

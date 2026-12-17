@@ -30,3 +30,7 @@ max_line_length = off
 
 [{*.xml,*.iml}]
 max_line_length = off
+
+# Project-specific overrides (preserve across copier update)
+[*.swift]
+indent_size = 4

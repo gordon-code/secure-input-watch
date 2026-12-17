@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   swift:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -33,3 +33,5 @@ jobs:
         run: scripts/swift-format-lint.sh
       - name: Forbidden APIs
         run: scripts/check-forbidden-apis.sh
+      - name: Forbidden APIs tests
+        run: scripts/test-check-forbidden-apis.sh

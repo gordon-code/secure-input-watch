@@ -20,6 +20,7 @@ build:
 test:
 	#!/usr/bin/env bash
 	set -euo pipefail
+	scripts/test-check-forbidden-apis.sh
 	if [ "$(uname -s)" != Darwin ]; then
 		echo "Swift recipes run on macOS only; skipping"
 		exit 0
